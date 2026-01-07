@@ -1,26 +1,35 @@
+import { Text, View } from 'react-native';
+import ButtonPrimary from '../components/ButtonPrimary';
+import { Screen } from '../components/Screen';
 import { useState } from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 
 export default function PlayersScreen({ navigation }) {
   const [players, setPlayers] = useState(4);
 
   return (
-    <View>
-      <Text>Jugadores: {players}</Text>
+    <Screen>
+      <Animated.View entering={ZoomIn.duration(400)}>
+        <Text style={{ color: 'white', fontSize: 28 }}>
+          Jugadores
+        </Text>
 
-      <TouchableOpacity onPress={() => setPlayers(players + 1)}>
-        <Text>+</Text>
-      </TouchableOpacity>
+        <Text style={{
+          fontSize: 60,
+          color: 'white',
+          textAlign: 'center',
+          marginVertical: 30,
+        }}>
+          {players}
+        </Text>
 
-      <TouchableOpacity onPress={() => setPlayers(players - 1)}>
-        <Text>-</Text>
-      </TouchableOpacity>
-
-      <TouchableOpacity
-        onPress={() => navigation.navigate('Word', { players })}
-      >
-        <Text>Continuar</Text>
-      </TouchableOpacity>
-    </View>
+        <ButtonPrimary title="+" onPress={() => setPlayers(players + 1)} />
+        <ButtonPrimary title="-" onPress={() => setPlayers(players - 1)} />
+        <ButtonPrimary
+          title="Continuar"
+          onPress={() => navigation.navigate('Word', { players })}
+        />
+      </Animated.View>
+    </Screen>
   );
 }
