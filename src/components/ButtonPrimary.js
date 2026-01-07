@@ -1,37 +1,27 @@
-import { Pressable, Text, View } from 'react-native';
-import { colors, typography } from '../theme/theme';
+// src/components/ButtonPrimary.js
+import React from 'react';
+import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { colors, spacing, typography, shadows } from '../theme/theme';
 
-export default function ButtonPrimary({ title, onPress, style }) {
-  return (
-    <Pressable
-      onPress={onPress}
-    >
-      <View
-        style={[
-          {
-            backgroundColor: colors.primary,
-            padding: 18,
-            borderRadius: 16,
-            marginTop: 15,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.2,
-            shadowRadius: 4,
-            elevation: 4,
-          },
-          style,
-        ]}
-      >
-        <Text
-          style={{
-            color: 'white',
-            ...typography.button,
-            textAlign: 'center',
-          }}
-        >
-          {title}
-        </Text>
-      </View>
-    </Pressable>
-  );
-}
+const ButtonPrimary = ({ title, onPress, style }) => (
+  <TouchableOpacity
+    style={[styles.button, shadows.medium, style]}
+    onPress={onPress}
+    activeOpacity={0.8} // Feedback intuitivo
+  >
+    <Text style={[typography.button, { color: colors.text }]}>{title}</Text>
+  </TouchableOpacity>
+);
+
+const styles = StyleSheet.create({
+  button: {
+    backgroundColor: colors.accent,
+    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xl,
+    borderRadius: 25,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+
+export default ButtonPrimary;

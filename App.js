@@ -6,6 +6,7 @@ import PlayersScreen from './src/screens/PlayersScreen';
 import WordScreen from './src/screens/WordScreen';
 import GameScreen from './src/screens/GameScreen';
 import ResultScreen from './src/screens/ResultScreen';
+import VoteScreen from './src/screens/VoteScreen';  // Agrega esta importación
 
 const Stack = createNativeStackNavigator();
 
@@ -18,6 +19,7 @@ export default function App() {
         <Stack.Screen name="Word" component={WordScreen} />
         <Stack.Screen name="Game" component={GameScreen} />
         <Stack.Screen name="Result" component={ResultScreen} />
+        <Stack.Screen name="Vote" component={VoteScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
