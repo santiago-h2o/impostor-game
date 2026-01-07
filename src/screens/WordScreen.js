@@ -1,6 +1,6 @@
 import { View, Text, TouchableOpacity } from 'react-native';
-import { createGame } from '../utils/gameLogic';
-import { words } from '../data/words';
+import { createGame } from '../../utils/gameLogic';
+import { words } from '../../data/words';
 import { useState } from 'react';
 
 export default function WordScreen({ route, navigation }) {
