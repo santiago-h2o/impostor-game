@@ -2,9 +2,9 @@ export const colors = {
   bg: '#0F172A',
   bgSecondary: '#1E293B',
   card: 'rgba(255,255,255,0.08)',
-  primary: '#6366F1',
-  secondary: '#22D3EE',
-  accent: '#F59E0B',
+  primary: '#D2B48C',  // Cambiado de azul a beige
+  secondary: '#A0522D',  // Cambiado a marrón claro para contraste
+  accent: '#DEB887',  // Cambiado a tono cálido
   text: '#E5E7EB',
   textSecondary: '#94A3B8',
   danger: '#EF4444',
