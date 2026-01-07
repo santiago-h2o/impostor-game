@@ -1,31 +1,23 @@
-import { Pressable, Text } from 'react-native';
-import Animated, {
-  useSharedValue,
-  useAnimatedStyle,
-  withSpring
-} from 'react-native-reanimated';
-import { colors } from '../theme/theme';
+import { Pressable, Text, View } from 'react-native';
+import { colors, typography } from '../theme/theme';
 
-export default function ButtonPrimary({ title, onPress }) {
-  const scale = useSharedValue(1);
-
-  const style = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }],
-  }));
-
+export default function ButtonPrimary({ title, onPress, style }) {
   return (
     <Pressable
-      onPressIn={() => (scale.value = withSpring(0.95))}
-      onPressOut={() => (scale.value = withSpring(1))}
       onPress={onPress}
     >
-      <Animated.View
+      <View
         style={[
           {
             backgroundColor: colors.primary,
             padding: 18,
             borderRadius: 16,
             marginTop: 15,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.2,
+            shadowRadius: 4,
+            elevation: 4,
           },
           style,
         ]}
@@ -33,14 +25,13 @@ export default function ButtonPrimary({ title, onPress }) {
         <Text
           style={{
             color: 'white',
-            fontSize: 18,
-            fontWeight: '600',
+            ...typography.button,
             textAlign: 'center',
           }}
         >
           {title}
         </Text>
-      </Animated.View>
+      </View>
     </Pressable>
   );
 }
